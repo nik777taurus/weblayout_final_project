@@ -1,50 +1,65 @@
 // Contacts Mask
 
-let selector = document.querySelector("input[type='tel']");
-let im = new Inputmask("+7(999) 999-99-99");
-
-im.mask(selector);
+const form = document.querySelector('.contacts__form');
+const telSelector = form.querySelector('input[type="tel"]');
+const inputMask = new Inputmask('+7 (999) 999-99-99');
+inputMask.mask(telSelector);
 
 // Contacts Validation
 
-const validation = new JustValidate('.contacts__form');
+const validation = new JustValidate('.contacts__form',
+{
+  errorLabelCssClass: 'is-label-invalid',
+  errorLabelStyle: {
+    color: '#D11616',
+  },
+});
 
-new JustValidate('.contacts__form', {
-  rules: {
-    name: {
-      required: true,
-      minLength: 3,
-      maxLength: 15,
+validation
+  .addField('.input-name', [
+    {
+      rule: 'minLength',
+      value: 3,
+      errorMessage: 'Введите 3 и более символов',
     },
-    tel: {
-      required: true,
-      function: (name, value) => {
-        const phone = selector.inputmask.unmaskedvalue()
-        return Number(phone) && phone.length === 10
-      }
+    {
+      rule: 'maxLength',
+      value: 15,
+      errorMessage: 'Запрещено вводить более 15 символов'
     },
-  },
-  colorWrong: '#D11616',
-  messages: {
-    name: {
-      required: 'Введите имя',
-      minLength: 'Введите 3 и более символов',
-      maxLength: 'Запрещено вводить более 15 символов'
+    {
+      rule: 'required',
+      value: true,
+      errorMessage: 'Введите имя'
+    }
+  ])
+  .addField('.input-tel', [
+    {
+      rule: 'required',
+      value: true,
+      errorMessage: 'Телефон обязателен',
     },
-    tel: {
-      required: 'Введите телефон',
-      function: 'Здесь должно быть 10 символов без +7'
+    {
+      rule: 'function',
+      validator: function() {
+        const phone = telSelector.inputmask.unmaskedvalue();
+        return phone.length === 10;
+      },
+      errorMessage: 'Введите корректный телефон',
     },
-  },
-  submitHandler: function (thisForm) {
-    let formData = new FormData(thisForm);
+  ]).onSuccess((event) => {
+    console.log('Validation passes and form submitted', event);
+
+    let formData = new FormData(event.target);
+
+    console.log('fff', ...formData);
 
     let xhr = new XMLHttpRequest();
 
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {
-          window.alert('Сообщение отправлено');
+          console.log('Отправлено');
         }
       }
     }
@@ -52,6 +67,5 @@ new JustValidate('.contacts__form', {
     xhr.open('POST', 'mail.php', true);
     xhr.send(formData);
 
-    thisForm.reset();
-  }
-});
+    event.target.reset();
+  });

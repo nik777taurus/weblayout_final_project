@@ -4203,7 +4203,11 @@ body {
   border-radius: 100px;
 }
 
-.js-validate-error-label {
+.just-validate-error-field {
+  border-color: var(--color-red);
+}
+
+.just-validate-error-label {
   margin-left: 24px;
   margin-bottom: 2px;
   -webkit-transform: translateY(-80px);
@@ -4247,7 +4251,7 @@ body {
     padding: 9.5px 26.5px;
   }
 
-  .js-validate-error-label {
+  .just-validate-error-label {
     -webkit-transform: translateY(-82px);
     -ms-transform: translateY(-82px);
     transform: translateY(-82px);
@@ -4272,7 +4276,7 @@ body {
     padding: 9.5px 39.5px;
   }
 
-  .js-validate-error-label {
+  .just-validate-error-label {
     -webkit-transform: translateY(-100px);
     -ms-transform: translateY(-100px);
     transform: translateY(-100px);
@@ -4302,7 +4306,7 @@ body {
     padding: 9.5px 32px;
   }
 
-  .js-validate-error-label {
+  .just-validate-error-label {
     -webkit-transform: translateY(-70px);
     -ms-transform: translateY(-70px);
     transform: translateY(-70px);
