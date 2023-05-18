@@ -18,14 +18,20 @@ burgerOpened.addEventListener('click', () => {
   burgerClosed.classList.toggle('header__burger-closed--active');
 
   menu.classList.toggle('header__nav--active');
+  menu.style.transition = 'all .3s ease';
 
   document.body.classList.toggle('stop-scroll');
 
   searchForm.classList.remove('header-form--active');
 
   searchOpened.classList.remove('header__search--active');
-}
-)
+});
+
+menu.addEventListener('transitionend', () => {
+  if (!menu.classList.contains('header__nav--active')) {
+    menu.removeAttribute('style');
+  }
+});
 
 burgerClosed.addEventListener('click', () => {
   burgerOpened.classList.remove('header__burger--active');
@@ -35,8 +41,7 @@ burgerClosed.addEventListener('click', () => {
   menu.classList.remove('header__nav--active');
 
   document.body.classList.remove('stop-scroll');
-}
-)
+});
 
 menuLinks.forEach(
   (el) => {
@@ -48,10 +53,9 @@ menuLinks.forEach(
       menu.classList.remove('header__nav--active');
 
       document.body.classList.remove('stop-scroll');
-    }
-    )
+    });
   }
-)
+);
 
 entrance.addEventListener('click', () => {
   burgerOpened.classList.remove('header__burger--active');
@@ -61,19 +65,26 @@ entrance.addEventListener('click', () => {
   menu.classList.remove('header__nav--active');
 
   document.body.classList.remove('stop-scroll');
-})
+});
 
 // Header Search
 
 searchOpened.addEventListener('click', () => {
   searchForm.classList.toggle('header-form--active');
+  searchForm.style.transition = 'all .3s ease';
 
   searchOpened.classList.toggle('header__search--active');
 
   document.body.classList.toggle('stop-scroll');
 
   searchInput.value = '';
-})
+});
+
+searchForm.addEventListener('transitionend', () => {
+  if (!searchForm.classList.contains('header-form--active')) {
+    searchForm.removeAttribute('style');
+  }
+});
 
 searchClosed.addEventListener('click', () => {
   searchForm.classList.remove('header-form--active');
@@ -81,4 +92,4 @@ searchClosed.addEventListener('click', () => {
   searchOpened.classList.remove('header__search--active');
 
   document.body.classList.remove('stop-scroll');
-})
+});

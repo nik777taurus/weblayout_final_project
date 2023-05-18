@@ -18,8 +18,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   let header = document.querySelector('.header');
+  let headerBottom = document.querySelector('.header-bottom');
   let slider = document.querySelector('.hero__wrapper');
   let height = header.offsetHeight;
+  let bottomHeight = headerBottom.offsetHeight;
 
   slider.style.top = `-${height}px`;
+  slider.style.marginBottom = `-${bottomHeight}px`;
 })
