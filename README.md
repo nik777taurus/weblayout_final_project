@@ -6,6 +6,10 @@
 
 [https://weblayoutfinalproject.vercel.app](https://weblayoutfinalproject.vercel.app)
 
+## Макет
+
+[Figma — Blanchard](https://www.figma.com/design/pHFaiCp91NIqpiyqU34U3D/Blanchard?node-id=0-1)
+
 ## Стек
 
 - HTML5 (семантическая разметка)
